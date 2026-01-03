@@ -1,0 +1,49 @@
+== init ==
+command: gren init
+exit_code: 0
+--- stdout ---
+Starting downloads...
+
+    gren-lang/browser [32m✔[39m
+    gren-lang/core [32m✔[39m
+    gren-lang/url [32m✔[39m
+--- stderr ---
+
+
+== install ==
+command: gren package install blaix/gren-tui
+exit_code: 1
+--- stdout ---
+Starting downloads...
+
+    blaix/gren-tui [32m✔[39m
+--- stderr ---
+--MISSING INDIRECT DEPENDENCIES------------------------------------- gren.json
+
+I expected to find the following package as an indirect dependency in your
+gren.json file:
+
+    blaix/gren-ansi 3.2.0
+
+Try adding them to your gren.json file in the "indirect" dependencies object then
+try this operaton again.
+
+== indirect-fix ==
+added to gren.json: blaix/gren-ansi 3.2.0
+
+== install-retry-1 ==
+command: gren package install blaix/gren-tui
+exit_code: 1
+--- stdout ---
+Starting downloads...
+
+    blaix/gren-ansi [32m✔[39m
+--- stderr ---
+--CANNOT FIND COMPATIBLE VERSION----------------------------------------------
+
+I cannot find a version of gren-lang/core that is compatible with your existing dependencies.
+
+These are the confliction versions:
+
+    7.2.1 <= v < 7.2.2
+    6.0.0 <= v < 7.0.0

@@ -22,6 +22,9 @@ Outputs:
 - `output/successful.txt` for successful packages
 - `output/errors/` for per-package error logs
 
+The `output/` directory is committed to git so it can be shared directly with
+the Gren compiler/package authors.
+
 ## Notes
 
 - `projects/` holds the per-package Gren projects and is intentionally not
