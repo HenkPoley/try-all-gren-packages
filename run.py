@@ -376,6 +376,15 @@ def main() -> int:
         handle.write("\n".join(successful))
         if successful:
             handle.write("\n")
+    errors_list_path = os.path.join(output_dir, "errors.txt")
+    with open(errors_list_path, "w", encoding="utf-8") as handle:
+        error_logs = sorted(
+            name for name in os.listdir(errors_dir) if name.endswith(".log")
+        )
+        for name in error_logs:
+            package = name.replace(".log", "").replace("_", "/")
+            handle.write(f"{package}\t{os.path.join('output', 'errors', name)}")
+            handle.write("\n")
 
     return 0
 

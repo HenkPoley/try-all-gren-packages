@@ -1,0 +1,6 @@
+blaix/gren-ansi	output/errors/blaix_gren-ansi.log
+blaix/gren-array2d	output/errors/blaix_gren-array2d.log
+blaix/gren-playground	output/errors/blaix_gren-playground.log
+blaix/gren-tui	output/errors/blaix_gren-tui.log
+blaix/prettynice	output/errors/blaix_prettynice.log
+gren-lang/compiler-node	output/errors/gren-lang_compiler-node.log
